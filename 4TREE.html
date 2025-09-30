@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topologi Tree Kelompok 4</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f8f9fa;
+  }
+  h1 {margin-top:20px;}
+  .tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 30px;
+  }
+  .node {
+    padding: 8px 12px;
+    background: #4CAF50;
+    color: white;
+    border-radius: 8px;
+    margin: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+    position: relative;
+    z-index:2;
+  }
+  .node:hover {
+    background: #45a049;
+  }
+  .line {
+    width: 2px;
+    background: black;
+    height: 30px;
+    margin: 0 auto;
+    position: relative;
+    overflow: visible;
+  }
+  .row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+  .error {
+    background: red !important;
+  }
+  .line-error {
+    background: red !important;
+  }
+  /* titik paket */
+  .packet {
+    position: absolute;
+    left: -4px;
+    width: 8px;
+    height: 8px;
+    background: limegreen;
+    border-radius: 50%;
+    animation: moveDown 0.8s linear forwards;
+  }
+  @keyframes moveDown {
+    from {top:0;}
+    to {top:30px;}
+  }
+  #info {
+    margin-top: 20px;
+    padding: 10px;
+    background: #e9ecef;
+    display: inline-block;
+    border-radius: 6px;
+    min-width: 200px;
+  }
+  button {
+    margin: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  #tree-salah .row {
+    margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+
+<h1>Topologi Tree Kelompok 4</h1>
+<div>
+  <button onclick="kondisiTreeHierarki()">Tree/Pohon</button>
+  <button onclick="kondisiTanpaBackbone()">Contoh salah</button>
+  <button onclick="kirimPaket()">Kirim Tugas dari Bu Sulis</button>
+</div>
+
+<!-- Tree/Pohon -->
+<div class="tree" id="tree-hierarki" style="display:none;">
+  <div class="node" onclick="showInfo('Bu Sulis - Guru (Backbone)')">Bu Sulis</div>
+  <div class="line" id="line-hierarki-sulis"></div>
+  <div class="row">
+    <div>
+      <div class="node" onclick="showInfo('Manal - Sub Backbone')">Manal</div>
+      <div class="line" id="line-hierarki-manal"></div>
+      <div class="row">
+        <div><div class="node" onclick="showInfo('Keysan - Murid')">Keysan</div><div class="line" id="line-hierarki-keysan"></div></div>
+        <div><div class="node" onclick="showInfo('Iqdam - Murid')">Iqdam</div><div class="line" id="line-hierarki-iqdam"></div></div>
+        <div><div class="node" onclick="showInfo('Vellyn - Murid')">Vellyn</div><div class="line" id="line-hierarki-vellyn"></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="node" onclick="showInfo('Hafidz - Sub Backbone')">Hafidz</div>
+      <div class="line" id="line-hierarki-hafidz"></div>
+      <div class="row">
+        <div><div class="node" onclick="showInfo('Dzakwan - Murid')">Dzakwan</div><div class="line" id="line-hierarki-dzakwan"></div></div>
+        <div><div class="node" onclick="showInfo('Fricilla - Murid')">Fricilla</div><div class="line" id="line-hierarki-fricilla"></div></div>
+        <div><div class="node" onclick="showInfo('Tantri - Murid')">Tantri</div><div class="line" id="line-hierarki-tantri"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tanpa Backbone & Sub Backbone -->
+<div class="tree" id="tree-salah" style="display:none;">
+  <div class="row">
+    <div><div class="node error">Bu Sulis</div><div class="line line-error"></div></div>
+    <div><div class="node error">Vellyn</div><div class="line line-error"></div></div>
+    <div><div class="node error">Fricilla</div><div class="line line-error"></div></div>
+    <div><div class="node error">Tantri</div><div class="line line-error"></div></div>
+  </div>
+  <div class="row">
+    <div><div class="node error">Manal</div><div class="line line-error"></div></div>
+    <div><div class="node error">Keysan</div><div class="line line-error"></div></div>
+    <div><div class="node error">Iqdam</div><div class="line line-error"></div></div>
+    <div><div class="node error">Hafidz</div><div class="line line-error"></div></div>
+    <div><div class="node error">Dzakwan</div><div class="line line-error"></div></div>
+  </div>
+  <p style="color:red; margin-top:15px;">
+    Struktur salah. Tidak ada backbone & sub backbone
+  </p>
+</div>
+
+<div id="info">Klik nama untuk lihat peran/fungsi</div>
+
+<script>
+function showInfo(text) {
+  document.getElementById('info').innerText = text;
+}
+
+function hideAll() {
+  document.getElementById('tree-hierarki').style.display='none';
+  document.getElementById('tree-salah').style.display='none';
+}
+
+function kondisiTreeHierarki() {
+  hideAll();
+  document.getElementById('tree-hierarki').style.display='flex';
+  showInfo('Berjalan karena ada backbone dan sub backbone');
+}
+
+function kondisiTanpaBackbone() {
+  hideAll();
+  document.getElementById('tree-salah').style.display='flex';
+  showInfo('Ini contoh salah, karena tanpa backbone dan sub backbone jaringan tidak berjalan sebagaimana mestinya');
+}
+
+function kirimPaket() {
+  if(document.getElementById('tree-salah').style.display==='flex') return;
+  
+  if(document.getElementById('tree-hierarki').style.display==='flex'){
+    animasiPaket('line-hierarki-sulis');
+    ['line-hierarki-manal','line-hierarki-hafidz'].forEach((id,i)=>setTimeout(()=>animasiPaket(id),800*i));
+    ['line-hierarki-keysan','line-hierarki-iqdam','line-hierarki-vellyn','line-hierarki-dzakwan','line-hierarki-fricilla','line-hierarki-tantri']
+      .forEach((id,i)=>setTimeout(()=>animasiPaket(id),1200+i*200));
+  }
+}
+
+function animasiPaket(lineId){
+  const line = document.getElementById(lineId);
+  if(!line) return;
+  const packet = document.createElement('div');
+  packet.className='packet';
+  line.appendChild(packet);
+  setTimeout(()=>packet.remove(),900);
+}
+</script>
+
+</body>
+</html>
